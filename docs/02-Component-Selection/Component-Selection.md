@@ -115,9 +115,9 @@ title: Component Selection
     | Very easy to hand-solder                                          | Most expensive      |
     | Operates directly on 5V supply rail                                 | accuracy is slightly wider than Sensirion |
     | Outputs factory-calibrated digital||
-**Choice:** 3.Honeywell HIH6130-021-001 8-SOIC Humidity Sensor IC
+**Choice:** 1.Adafruit 5183 (DHT20 / AHT20 4-Pin SIP Humidity Sensor)
 
-**Rationale:** the 4-pin SIP DHT20 mounts into through-hole pads on our board, runsoff our 5V rail, and provides calibrated digital humidity readings
+**Rationale:** easy to solder
 
 **4. Operational Amplifier** 
 
