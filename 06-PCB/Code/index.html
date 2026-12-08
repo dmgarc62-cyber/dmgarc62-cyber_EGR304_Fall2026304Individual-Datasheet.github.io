@@ -792,15 +792,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sensor-measurement" class="md-nav__link">
-    <span class="md-ellipsis">
-      Sensor Measurement
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#motor-board-communication" class="md-nav__link">
     <span class="md-ellipsis">
       Motor Board Communication
@@ -810,18 +801,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#test-procedure" class="md-nav__link">
+  <a href="#code" class="md-nav__link">
     <span class="md-ellipsis">
-      Test Procedure
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      Design Summary
+      Code
     </span>
   </a>
   
@@ -990,15 +972,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sensor-measurement" class="md-nav__link">
-    <span class="md-ellipsis">
-      Sensor Measurement
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#motor-board-communication" class="md-nav__link">
     <span class="md-ellipsis">
       Motor Board Communication
@@ -1008,18 +981,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#test-procedure" class="md-nav__link">
+  <a href="#code" class="md-nav__link">
     <span class="md-ellipsis">
-      Test Procedure
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      Design Summary
+      Code
     </span>
   </a>
   
@@ -1053,44 +1017,44 @@
 <h2 id="overview">Overview</h2>
 <p>This page documents the firmware for the environmental sensing board and its communication with the motor board.</p>
 <h2 id="system-role">System Role</h2>
-<p>The code reads environmental sensor data, processes the measurements, and sends the relevant data to the motor board. The sensors support the system's control and monitoring functions.</p>
+<p>sends something to tell the motor to turn off for a bit, and then turn on</p>
 <h2 id="hardware-interfaces">Hardware Interfaces</h2>
 <ul>
 <li>Microcontroller: Microchip nano</li>
-<li>Inputs: 2 heat sensors, 1 humidity sensor, and 1 light sensor</li>
 <li>Output: Communication link to the motor board</li>
 <li>Power: 9 V system supply</li>
 </ul>
 <h2 id="firmware-responsibilities">Firmware Responsibilities</h2>
 <ul>
-<li>Initialize and configure the microcontroller</li>
-<li>Read and convert the heat, humidity, and light sensor signals</li>
-<li>Filter or scale sensor readings where needed</li>
-<li>Send sensor data to the motor board</li>
-<li>Detect sensor or communication faults</li>
+<li>send something to the board to turn off and on the motor with a pause</li>
 </ul>
 <h2 id="code-structure">Code Structure</h2>
+<div class="highlight"><pre><span></span><code>#include &quot;mcc_generated_files/system/system.h&quot;
+
+int main(void)
+{
+    SYSTEM_Initialize();
+
+
+    while (1)
+    {
+
+    IO_RC1_SetLow();
+    for (int i = 0; i &lt; 5; i++) delay_ms(1000);
+
+    IO_RC1_SetHigh();
+    for (int i = 0; i &lt; 5; i++) delay_ms(1000);
+
+    IO_RC1_SetLow();
+    }
+}
+</code></pre></div>
+<h2 id="motor-board-communication">Motor Board Communication</h2>
+<p>The sensing board sends data to the motor board over the selected electrical interface. </p>
+<h2 id="code">Code</h2>
 <div class="highlight"><pre><span></span><code>main
-├── Sensor initialization
-├── Sensor measurement loop
-├── Data formatting
 └── Board-to-board communication
 </code></pre></div>
-<h2 id="sensor-measurement">Sensor Measurement</h2>
-<p>The firmware should periodically read each sensor and convert the raw readings into engineering units. Measurement intervals and scaling factors should match the characteristics of the selected sensors.</p>
-<h2 id="motor-board-communication">Motor Board Communication</h2>
-<p>The sensing board sends formatted sensor data to the motor board over the selected electrical interface. Both boards should use a consistent message format and include a means of detecting invalid or missing data.</p>
-<h2 id="test-procedure">Test Procedure</h2>
-<ol>
-<li>Verify sensor power and ground connections.</li>
-<li>Upload the firmware to the Microchip nano.</li>
-<li>Open the serial monitor or debugging interface.</li>
-<li>Confirm that each sensor produces a valid reading.</li>
-<li>Verify that transmitted sensor data is received by the motor board.</li>
-<li>Test communication loss and invalid sensor conditions.</li>
-</ol>
-<h2 id="design-summary">Design Summary</h2>
-<p>The firmware was organized around four main tasks: initializing hardware, sampling sensors, formatting data, and communicating with the motor board. This structure keeps sensor handling separate from communication and makes the system easier to test and modify.</p>
 
 
 
