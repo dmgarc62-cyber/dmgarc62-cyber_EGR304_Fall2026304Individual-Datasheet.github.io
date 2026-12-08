@@ -21,5 +21,6 @@ To get some initial formatting help, one can view ["here"](https://embedded-syst
 ## Example Block Diagram 
 Showing an example of how to import a screenshot of the block diagram created outside of git and brought into a page.
 
-<img width="881" height="701" alt="BLOCK DIAGRAM" src="https://github.com/user-attachments/assets/ca5b17c4-2126-4ab3-beed-1abea0500be4" />
+<img width="881" height="701" alt="THE THIN drawio (1)" src="https://github.com/user-attachments/assets/4082e007-5aae-4db3-9092-0be34b710122" />
+
 
